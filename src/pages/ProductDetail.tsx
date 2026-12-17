@@ -1,9 +1,10 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, FlaskConical, Info } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FlaskConical, Info, MessageCircle } from "lucide-react";
 import { products } from "@/data/products";
 import NotFound from "./NotFound";
 import { Button } from "@/components/ui/button";
+import { getProductInquiryWhatsAppUrl } from "@/lib/contact";
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -139,9 +140,15 @@ const ProductDetail = () => {
             
             <div className="pt-6">
               <Button asChild size="lg" className="w-full md:w-auto text-lg px-8">
-                <Link to="/contact">
+                <a
+                  href={getProductInquiryWhatsAppUrl(product.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-5 h-5" />
                   Inquire About This Product
-                </Link>
+                </a>
               </Button>
             </div>
           </motion.div>

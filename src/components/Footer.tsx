@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Leaf, MapPin, Phone, Mail } from "lucide-react";
+import { Leaf, MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+import { CONTACT_PHONE_DISPLAY, CONTACT_TEL_HREF, getWhatsAppUrl } from "@/lib/contact";
 
 const Footer = () => (
   <footer className="gradient-primary text-primary-foreground">
@@ -61,7 +62,20 @@ const Footer = () => (
             </li>
             <li className="flex items-center gap-2">
               <Phone className="w-4 h-4 shrink-0" />
-              <span>+91 XXXXX XXXXX</span>
+              <a href={CONTACT_TEL_HREF} className="hover:text-primary-foreground transition-colors">
+                {CONTACT_PHONE_DISPLAY}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <a
+                href={getWhatsAppUrl("Hello N.D Pharma, I have an enquiry.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary-foreground transition-colors"
+              >
+                WhatsApp: {CONTACT_PHONE_DISPLAY}
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="w-4 h-4 shrink-0" />

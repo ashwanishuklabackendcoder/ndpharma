@@ -1,9 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import heroBg from "@/assets/hero-bg.jpg";
 import { useToast } from "@/hooks/use-toast";
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_TEL_HREF,
+  formatContactWhatsAppMessage,
+  getWhatsAppUrl,
+} from "@/lib/contact";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -11,7 +17,15 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Message Sent!", description: "Thank you for contacting N.D Pharma. We'll get back to you soon." });
+    const whatsappUrl = getWhatsAppUrl(formatContactWhatsAppMessage(form));
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = whatsappUrl;
+    }
+    toast({
+      title: "Opening WhatsApp...",
+      description: `Your enquiry is ready to send to ${CONTACT_PHONE_DISPLAY}.`,
+    });
     setForm({ name: "", phone: "", email: "", message: "" });
   };
 
@@ -66,7 +80,7 @@ const Contact = () => {
                 className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition resize-none"
               />
               <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
-                <Send className="w-4 h-4" /> Send Message
+                <MessageCircle className="w-4 h-4" /> Send Message on WhatsApp
               </button>
             </motion.form>
 
@@ -80,8 +94,15 @@ const Contact = () => {
             >
               {[
                 { icon: MapPin, title: "Address", text: "103, Sanjay Gandhi Nagar, Near Chaturvedi Building, Naubasta, Kanpur - 208021" },
-                { icon: Phone, title: "Phone", text: "+91 XXXXX XXXXX" },
-                { icon: Mail, title: "Email", text: "info@ndpharma.com" },
+                { icon: Phone, title: "Phone (Call)", text: CONTACT_PHONE_DISPLAY, href: CONTACT_TEL_HREF },
+                {
+                  icon: MessageCircle,
+                  title: "WhatsApp",
+                  text: `Chat on ${CONTACT_PHONE_DISPLAY}`,
+                  href: getWhatsAppUrl("Hello N.D Pharma, I have an enquiry."),
+                  external: true,
+                },
+                { icon: Mail, title: "Email", text: "info@ndpharma.com", href: "mailto:info@ndpharma.com" },
                 { icon: Clock, title: "Working Hours", text: "Mon – Sat: 9:00 AM – 7:00 PM" },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-4 p-4 rounded-xl hover:bg-sage transition-colors">
@@ -90,7 +111,18 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-heading font-semibold text-foreground">{item.title}</h4>
-                    <p className="text-sm text-muted-foreground">{item.text}</p>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noopener noreferrer" : undefined}
+                        className="text-sm text-primary hover:underline font-medium"
+                      >
+                        {item.text}
+                      </a>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">{item.text}</p>
+                    )}
                   </div>
                 </div>
               ))}
